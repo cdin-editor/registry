@@ -59,7 +59,7 @@ A Registry 1.0.1 tag must not be interpreted as Spec 1.0.1, Catalog 1.0.1, or a 
 - [x] The clean-consumer path runs on all five supported native targets and both TUI/GUI-SDL profiles in CDIN Product Acceptance (10/10 jobs); no target is inferred from the runner filename alone.
 - [x] The published Release asset inventory and tag-resolved commit are recorded in [GitHub Release `v1.0.1`](https://github.com/cdin-editor/registry/releases/tag/v1.0.1), release descriptor and tag commit.
 
-The current open downstream publication requirement is tracked in [Registry #58](https://github.com/cdin-editor/registry/issues/58). That issue closes only after the real immutable Release assets exist and a consumer verifies them; publisher code merging is not sufficient.
+The former development-release consumer milestone [Registry #58](https://github.com/cdin-editor/registry/issues/58) is closed as superseded by the stable v1.0.1 release. The v1.0.1 assets and CDIN clean-consumer checks above are complete. Registry #71 remains open only for the generic Registry 1.x CLI, schemas, resolver, workspace, cache/offline and repository-quality acceptance below.
 
 ### 5. Documentation and repository quality
 
