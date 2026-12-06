@@ -51,8 +51,8 @@ func TestRenameDirectoryNoReplaceExplainsUnsupportedFilesystem(t *testing.T) {
 				t.Fatalf("rename error %v does not preserve underlying errno %v", err, testCase.err)
 			}
 			for _, fragment := range []string{
-				"destination filesystem rejected atomic renameat2(RENAME_NOREPLACE)",
-				"filesystem that supports atomic no-replace directory publication",
+				"atomic renameat2(RENAME_NOREPLACE) is unavailable on this kernel/filesystem",
+				"kernel/filesystem combination that supports atomic no-replace directory publication",
 				"for WSL, use the WSL Linux filesystem",
 				"will not fall back to an overwrite-capable rename",
 			} {
