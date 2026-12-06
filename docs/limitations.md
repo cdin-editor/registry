@@ -13,8 +13,17 @@ they do not make every downloaded component safe to execute.
 - Every host needed for the Catalog, metadata, and source repositories must be
   supplied with `--allow-host`. Registry does not infer trust from a URL
   written inside a release document.
-- The production Catalog fetcher supports public, unauthenticated HTTPS
-  metadata. Private Catalog authentication is not supported by the CLI.
+- Public HTTPS Catalog metadata and GitHub Release discovery are supported.
+  Registry v1.0.1 can use an optional `REGISTRY_GITHUB_API_TOKEN` for GitHub
+  Release API requests when a publisher's public repositories would otherwise
+  hit unauthenticated API rate limits. In GitHub Actions, do not substitute
+  the repository-scoped `GITHUB_TOKEN` or `GH_TOKEN` for this
+  cross-repository credential. The token is sent only to `api.github.com`
+  and is not forwarded to ordinary metadata or release-asset hosts.
+- Private Catalog hosting and private-repository authentication are not
+  supported by the production CLI flow. The optional GitHub API token is for
+  public Release discovery/rate limiting, not a general private Catalog or
+  private Git transport credential.
 - Git credentials are not read from ambient credential helpers, SSH agents,
   or machine configuration. Private Git repositories are not supported by
   the production CLI flow.
