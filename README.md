@@ -15,6 +15,33 @@ Registry does not infer component identity from repository names, inspect a cons
 
 Registry is a build-time delivery-plane tool. It does not compile or execute collected source, and it is not a runtime dependency of a product or component.
 
+## Current stable release
+
+The current stable Registry CLI/package is **v1.0.1**. The immutable
+`v1.0.0` release remains unchanged; v1.0.1 is a forward-only patch that fixes
+Manifest schema-version selection when artifact delivery and ADR-0028
+publication provenance are combined, and adds scoped GitHub Release discovery
+authentication for Actions.
+
+- Release: [Registry v1.0.1](https://github.com/cdin-editor/registry/releases/tag/v1.0.1)
+- Immutable tag-resolved commit: `ed7c8fbe5513b6b0d6eb76d31191c696b98f8d27`
+- GitHub Release ID: `446233916`
+- Release assets: five native executables (Linux x86_64/ARM64, macOS
+  x86_64/ARM64 and Windows x86_64), the same-tag `catalog-index.json`,
+  `registry-release-1.0.1.json` descriptor and `SHA256SUMS`.
+
+Use the prebuilt executable for normal consumer operation. Build Registry from
+source only when developing the Registry CLI itself. Registry is a build-time
+delivery tool and is not linked into the prepared product.
+
+The Registry CLI/package version is independent of the Spec release,
+Registry Data Contract schemas and any downstream product release. In
+particular, Registry v1.0.1 does not mean CDIN itself is at version 1.0.1.
+
+See [Registry 1.0.x release acceptance](docs/release-readiness-1.0.0.md) and
+[Registry issue #71](https://github.com/cdin-editor/registry/issues/71) for
+the published-release evidence and the remaining CLI/conformance gates.
+
 ## Catalog data in this repository
 
 Version-controlled Catalog Index snapshots may be stored under:
@@ -84,7 +111,7 @@ The example Catalog path is a local file. Registry itself performs the remote me
 - [Examples](docs/examples.md)
 - [Limitations and security](docs/limitations.md)
 - [Development](docs/development.md)
-- [Registry 1.0.0 release readiness](docs/release-readiness-1.0.0.md)
+- [Registry 1.0.x release acceptance](docs/release-readiness-1.0.0.md)
 
 ## Build Registry
 
@@ -98,7 +125,7 @@ make build
 make check
 ```
 
-The executable is written to `build/registry`. Release builds take their version from the exact Git tag checked out for that build (for example, `v1.0.0` produces `1.0.0`). An untagged developer build reports `development`; the release workflow rejects a tag/commit mismatch.
+The executable is written to `build/registry`. Release builds take their version from the exact Git tag checked out for that build (for example, `v1.0.1` produces `1.0.1`). An untagged developer build reports `development`; the release workflow rejects a tag/commit mismatch. This source-build procedure is for Registry contributors; consumers should normally use the matching prebuilt v1.0.1 asset for their native target.
 
 ## License
 
