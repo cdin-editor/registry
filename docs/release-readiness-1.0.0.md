@@ -1,6 +1,10 @@
-# Registry 1.0.0 release readiness
+# Registry 1.0.x release acceptance
 
-**Status: RELEASE PUBLISHED — CLEAN-CONSUMER ACCEPTANCE INCOMPLETE.** The immutable `v1.0.0` GitHub Release was published on 2026-11-14 from tag commit `c5b6900319cebe22f2d035a6c3b23a32f06a48b5` (GitHub Release ID `445222506`). Its inventory contains five target executables, the same-tag dynamic Catalog, `registry-release-1.0.0.json` and `SHA256SUMS`. Release build/test, assembly/checksum verification and publication jobs succeeded. The published binary/Catalog have not yet passed the clean-consumer, offline-cache, Manifest verification and exact replay gates in section 4. Keep Registry #71 OPEN until those are verified; publication alone is not the entire acceptance.
+**Status: PATCH RELEASE PUBLISHED — REGISTRY 1.x CONFORMANCE ACCEPTANCE INCOMPLETE.** The original immutable `v1.0.0` Release remains unchanged. The forward-only `v1.0.1` patch Release was published on 2026-11-15 from tag-resolved commit `ed7c8fbe5513b6b0d6eb76d31191c696b98f8d27` (GitHub Release ID `446233916`). It contains five target executables, the same-tag Catalog, `registry-release-1.0.1.json` and `SHA256SUMS`. The patch fixes the Manifest schema-version floor when artifact-delivery and ADR-0028 provenance are combined and adds scoped GitHub Release API authentication for Actions.
+
+Downstream clean-consumer integration is now verified through merged CDIN PR [#149](https://github.com/cdin-editor/cdin/pull/149): Product Acceptance [47574944471](https://github.com/cdin-editor/cdin/actions/runs/47574944471) passed 10/10 target/profile jobs; Native CI [47574944523](https://github.com/cdin-editor/cdin/actions/runs/47574944523) passed 11/11; SDL3 SDK [47574944494](https://github.com/cdin-editor/cdin/actions/runs/47574944494) passed 5/5. This proves the published Registry executable/descriptor/Catalog bootstrap, Product Definition preparation, Manifest verification/replay and installed consumer integration on all five native targets.
+
+Keep Registry #71 OPEN for the separate 1.x public CLI compatibility surface, six document schemas and Catalog conformance, deterministic resolver behavior, transactional Workspace/cancellation/cache concurrency and GC, generic offline/safe-extraction acceptance, and the final documentation/quality gate. Registry package publication and one downstream CDIN product do not complete every generic Registry contract.
 
 This checklist defines the acceptance boundary for the Registry CLI/package release. It does not claim that CDIN itself is product-ready. Registry is a generic build-time delivery engine; a downstream product remains responsible for its own integration, build, tests, installers and launch.
 
@@ -8,12 +12,12 @@ This checklist defines the acceptance boundary for the Registry CLI/package rele
 
 Keep these version tracks separate:
 
-- **Registry CLI/package:** the executable version shown by `registry --version`. Release builds derive it from the exact immutable Git tag (`v1.0.0` becomes `1.0.0`); untagged developer builds report `development`.
+- **Registry CLI/package:** the executable version shown by `registry --version`. Release builds derive it from the exact immutable Git tag (`v1.0.1` becomes `1.0.1`); untagged developer builds report `development`.
 - **Spec release and Registry Data Contracts:** schema and contract versions pinned in `schemas/registry/v1/SOURCE.toml`. They are not changed merely because the CLI reaches 1.0.0.
 - **Document schema versions:** Product Definition, Catalog Index, Component Release Metadata, Manifest, Resolution Report and Update Discovery Report have their own compatibility rules.
 - **Catalog model:** static Catalog 1.0.x (`entries`) and dynamic Catalog 1.1.x+ (`release_sources`) are separate supported shapes. A document must not mix them.
 
-A Registry 1.0.0 tag must not be interpreted as Spec 1.0.0, Catalog 1.0.0, or a CDIN product release.
+A Registry 1.0.1 tag must not be interpreted as Spec 1.0.1, Catalog 1.0.1, or a CDIN product release.
 
 ## Required release gates
 
@@ -49,11 +53,11 @@ A Registry 1.0.0 tag must not be interpreted as Spec 1.0.0, Catalog 1.0.0, or a 
 
 ### 4. Clean-consumer acceptance
 
-- [ ] A clean runner downloads the Registry executable, Catalog and descriptor from the same immutable Release without cloning the Registry source or installing Go.
-- [ ] The consumer verifies descriptor identity, Catalog byte count/digest, executable target and `SHA256SUMS` before invoking Registry.
-- [ ] The published binary validates a Product Definition, resolves a fixture Catalog, prepares a Workspace, verifies the resulting Manifest and replays it to a second fresh output directory.
-- [ ] The test runs on all supported native targets or a documented split of native CI plus cross-platform artifact verification; no target may be inferred from the runner filename alone.
-- [x] The published Release asset inventory and tag-resolved commit are recorded in [GitHub Release `v1.0.0`](https://github.com/cdin-editor/registry/releases/tag/v1.0.0), release descriptor and tag commit.
+- [x] A clean CDIN runner downloads the Registry v1.0.1 executable, same-tag Catalog and descriptor without cloning the Registry source or installing Go. Verified by CDIN PR #149 and the 10-way installed Product Acceptance matrix.
+- [x] The consumer verifies descriptor identity, Catalog byte count/digest, executable target and `SHA256SUMS` before invoking Registry. The immutable descriptor and executable assets are pinned by exact size/SHA-256 in CDIN's bootstrap lock.
+- [x] The published binary validates CDIN Product Definitions, resolves the CDIN-owned static Catalog, prepares a Workspace, verifies the resulting Manifest and replays it to a second fresh output directory with byte-identical Manifest content.
+- [x] The clean-consumer path runs on all five supported native targets and both TUI/GUI-SDL profiles in CDIN Product Acceptance (10/10 jobs); no target is inferred from the runner filename alone.
+- [x] The published Release asset inventory and tag-resolved commit are recorded in [GitHub Release `v1.0.1`](https://github.com/cdin-editor/registry/releases/tag/v1.0.1), release descriptor and tag commit.
 
 The current open downstream publication requirement is tracked in [Registry #58](https://github.com/cdin-editor/registry/issues/58). That issue closes only after the real immutable Release assets exist and a consumer verifies them; publisher code merging is not sufficient.
 
@@ -78,11 +82,11 @@ The following are not silently implied by a 1.0.0 release. Keep them visible in 
 
 ## Release procedure
 
-1. Complete the gates above and link the exact evidence from the release issue/PRs.
-2. Keep `internal/buildinfo/version.go` at the untagged `development` default; add the dated changelog section matching the exact release tag and review the release notes. Never write the release version into source defaults.
-3. Run the full CI and release preflight against the exact release candidate commit.
-4. Create and push the immutable `v1.0.0` tag at that commit. The tag-push release workflow builds and publishes; do not manually upload or retarget assets.
-5. Verify the published Release contains the exact five executables, Catalog, descriptor and final checksum manifest. Re-download and verify every asset from a clean consumer.
-6. Only then mark Registry 1.0.0 released and close the corresponding release-tracking requirements.
+1. Complete the remaining generic Registry 1.x gates above and link exact-head evidence from issues/PRs.
+2. Keep `internal/buildinfo/version.go` at the untagged `development` default; add a dated changelog section matching the next patch/minor tag. Never write a release version into source defaults.
+3. Run full CI and release preflight against the exact candidate commit.
+4. Create a new immutable version tag only after the release gates pass. Never retarget `v1.0.0` or `v1.0.1`.
+5. Verify the published five-target executables, Catalog, descriptor and final checksum manifest from a clean consumer.
+6. Close Registry #71 only when the independent CLI/schema, resolver, Workspace/cancellation/cache/security, offline/replay and documentation acceptance gates also pass.
 
-The GitHub Release is now published as stable `v1.0.0`; until the remaining clean-consumer, data-contract compatibility, offline/replay, documentation and quality gates pass, describe the release as **published but not fully accepted**. Do not equate the published tag with completion of Registry #71 or downstream CDIN #121/#122.
+The v1.0.1 Release is published and CDIN clean-consumer acceptance is complete. Registry #71 remains open for generic Registry 1.x compatibility and conformance. Do not equate a published tag or a successful single-product consumer matrix with completion of every Registry requirement.
