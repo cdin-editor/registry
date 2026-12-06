@@ -28,7 +28,7 @@ func renameDirectoryNoReplaceWith(renameat2 renameat2Func, oldPath, newPath stri
 	}
 	if errors.Is(err, unix.EINVAL) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS) {
 		err = fmt.Errorf(
-			"destination filesystem rejected atomic renameat2(RENAME_NOREPLACE); use a filesystem that supports atomic no-replace directory publication (for WSL, use the WSL Linux filesystem). Registry will not fall back to an overwrite-capable rename: %w",
+			"atomic renameat2(RENAME_NOREPLACE) is unavailable on this kernel/filesystem; use a kernel/filesystem combination that supports atomic no-replace directory publication (for WSL, use the WSL Linux filesystem). Registry will not fall back to an overwrite-capable rename: %w",
 			err,
 		)
 	}
