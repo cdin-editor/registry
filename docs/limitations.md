@@ -14,12 +14,15 @@ they do not make every downloaded component safe to execute.
   supplied with `--allow-host`. Registry does not infer trust from a URL
   written inside a release document.
 - Public HTTPS Catalog metadata and GitHub Release discovery are supported.
-  Registry v1.0.1 can use an optional `REGISTRY_GITHUB_API_TOKEN` for GitHub
-  Release API requests when a publisher's public repositories would otherwise
-  hit unauthenticated API rate limits. In GitHub Actions, do not substitute
-  the repository-scoped `GITHUB_TOKEN` or `GH_TOKEN` for this
-  cross-repository credential. The token is sent only to `api.github.com`
-  and is not forwarded to ordinary metadata or release-asset hosts.
+  Registry v1.0.1 reads an optional GitHub API credential in this order:
+  `REGISTRY_GITHUB_API_TOKEN`, then `GH_TOKEN`. Both variables may be used
+  in GitHub Actions when they contain an explicitly provisioned credential
+  with access to the required public Release APIs. The automatic repository-
+  scoped `GITHUB_TOKEN` is intentionally ignored in Actions because a Catalog
+  can discover Releases in several independent repositories. Outside Actions,
+  `GITHUB_TOKEN` is accepted as a local-shell fallback. The credential is
+  sent only to `api.github.com` and is never forwarded to ordinary metadata
+  or release-asset hosts.
 - Private Catalog hosting and private-repository authentication are not
   supported by the production CLI flow. The optional GitHub API token is for
   public Release discovery/rate limiting, not a general private Catalog or
