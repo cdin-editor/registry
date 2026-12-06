@@ -2,10 +2,11 @@
 
 ## What is Registry?
 
-CDIN Registry is a command-line tool used when preparing a CDIN build. It
-figures out which published component releases satisfy a product's
-requirements, retrieves the exact source revisions for those releases, and
-records the result.
+Registry is a generic, consumer-independent command-line tool for
+preparing products from independently released components. It checks a
+Product Definition against one or more Catalog Indexes, resolves immutable
+component releases, retrieves the exact declared source revisions or verifies
+prebuilt package artifacts, and records the result in a Resolved Manifest.
 
 Think of it as the step between **choosing component versions** and **building
 the product**.
@@ -14,6 +15,33 @@ Registry does not replace the component repositories. Kernel, Runtime, Backend,
 and Frontend remain responsible for their own source and releases. Registry
 uses the release information they publish; CDIN uses the prepared result to
 build and test the complete editor.
+
+## Current stable release
+
+Registry CLI/package **v1.0.1** is available as an immutable GitHub Release:
+[Registry v1.0.1](https://github.com/cdin-editor/registry/releases/tag/v1.0.1).
+The tag resolves to commit
+`ed7c8fbe5513b6b0d6eb76d31191c696b98f8d27`.
+
+The Release contains five native executable assets:
+
+| Target | Asset |
+| --- | --- |
+| Linux x86_64 | `registry-linux-amd64` |
+| Linux ARM64 | `registry-linux-arm64` |
+| macOS x86_64 | `registry-darwin-amd64` |
+| macOS ARM64 | `registry-darwin-arm64` |
+| Windows x86_64 | `registry-windows-amd64.exe` |
+
+It also contains the same-tag `catalog-index.json`, the
+`registry-release-1.0.1.json` descriptor and `SHA256SUMS`. Download the
+asset for the machine that will run Registry together with `SHA256SUMS`, then
+verify the checksum before running it. Do not select an executable based only
+on the runner filename; confirm the OS and architecture.
+
+Registry v1.0.1 is a build-time CLI/package release. It is not a CDIN editor
+release and is not linked into the product. CDIN's normal artifact-first
+consumer acquires and verifies this Registry executable as a build tool.
 
 ## When do I need it?
 
@@ -43,7 +71,9 @@ The [Concepts](concepts.md) page explains these terms in more detail.
 
 ## Requirements
 
-To build Registry from source, install:
+To use the published Registry binary, you do not need Go or a Registry
+source checkout. The following tools are required only when you are developing
+Registry itself and need to build it from source:
 
 - Go 1.27.3;
 - Python 3.11 or newer;
@@ -73,10 +103,10 @@ Check that the executable runs:
 ./build/registry schema list
 ```
 
-A release build reports the version encoded by its exact Git tag: for
-example, tag `v1.0.0` produces CLI version `1.0.0`. Untagged developer builds
-report `development`. The release workflow checks that the tag resolves to
-the checked-out commit and that this changelog contains the matching version.
+A release build reports the version encoded by its exact Git tag: tag
+`v1.0.1` produces CLI version `1.0.1`. Untagged developer builds report
+`development`. The release workflow checks that the tag resolves to the
+checked-out commit and that this changelog contains the matching version.
 
 ## Your first validation
 
