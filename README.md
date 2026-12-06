@@ -63,7 +63,87 @@ Catalog Index 1.0.x supports a static `entries` list of immutable version/metada
 
 ## Quick start
 
-Build Registry and inspect its commands:
+### Consumers: run the published binary
+
+The following example downloads the Linux x86_64 v1.0.1 executable. Select
+the matching asset from the platform table in
+[Getting started](docs/getting-started.md) for other targets.
+
+```sh
+curl -fL -o registry https://github.com/cdin-editor/registry/releases/download/v1.0.1/registry-linux-amd64
+curl -fL -o SHA256SUMS https://github.com/cdin-editor/registry/releases/download/v1.0.1/SHA256SUMS
+grep '  registry-linux-amd64
+
+Validate a Product Definition:
+
+```sh
+./build/registry validate product-definition ./product-definition.yaml
+```
+
+Resolve against a Catalog:
+
+```sh
+./build/registry resolve \
+  --product ./product-definition.yaml \
+  --catalog ./catalogs/cdin-components/catalog-index.json \
+  --allow-host raw.githubusercontent.com \
+  --allow-host github.com
+```
+
+Prepare a Workspace:
+
+```sh
+./build/registry prepare \
+  --product ./product-definition.yaml \
+  --catalog ./catalogs/cdin-components/catalog-index.json \
+  --allow-host raw.githubusercontent.com \
+  --allow-host github.com \
+  --output ./build/prepared
+```
+
+The example Catalog path is a local file. Registry itself performs the remote metadata and Git retrieval. Explicit `--allow-host` entries are transport security policy; they are not component mappings or product configuration. The output directory must not already exist.
+
+## Learn Registry
+
+- [Getting started](docs/getting-started.md)
+- [Concepts](docs/concepts.md)
+- [Using Registry](docs/using-registry.md)
+- [Product Definitions](docs/product-definition.md)
+- [Catalogs and releases](docs/catalogs.md)
+- [Commands](docs/commands.md)
+- [Outputs](docs/outputs.md)
+- [Examples](docs/examples.md)
+- [Limitations and security](docs/limitations.md)
+- [Development](docs/development.md)
+- [Registry 1.0.x release acceptance](docs/release-readiness-1.0.0.md)
+
+## Build Registry
+
+Requirements: Go 1.27.3, Python 3.11 or newer, GNU Make, Git, and curl.
+
+```sh
+python -m pip install "git+https://github.com/m-mdy-m/pipeline.git@1682c520bb5be073eeaa07db03a254fb2e247545"
+git clone https://github.com/cdin-editor/registry.git
+cd registry
+make build
+make check
+```
+
+The executable is written to `build/registry`. Release builds take their version from the exact Git tag checked out for that build (for example, `v1.0.1` produces `1.0.1`). An untagged developer build reports `development`; the release workflow rejects a tag/commit mismatch. This source-build procedure is for Registry contributors; consumers should normally use the matching prebuilt v1.0.1 asset for their native target.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+ SHA256SUMS | sha256sum --check -
+chmod +x registry
+./registry --version
+./registry help
+```
+
+### Contributors: build Registry from source
+
+Source-build commands require Go, Git and the repository's contributor toolchain.
+They are not needed to run the published consumer binary.
 
 ```sh
 make build
